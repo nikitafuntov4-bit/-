@@ -1,0 +1,4 @@
+[INFO] store mode: memory (демо-режим, в docker-compose — postgres)
+[INFO] broker mode: memory (демо-режим, в docker-compose — rabbitmq)
+[INFO] BookingHub слушает :8080 store=memory (демо-режим, в docker-compose — postgres) broker=memory (демо-режим, в docker-compose — rabbitmq)
+register final@mail.ru

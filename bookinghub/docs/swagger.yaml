@@ -1,0 +1,226 @@
+basePath: /
+definitions:
+  resources.Resource:
+    properties:
+      capacity:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      photo_path:
+        type: string
+      title:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: 'Учебный проект по Go: бронирование ресурсов. Команда: Никита (auth),
+    Родион (ресурсы+брони), Захар (уведомления+realtime).'
+  title: BookingHub API
+  version: "1.0"
+paths:
+  /api/bookings:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+      security:
+      - Bearer: []
+      summary: Список броней (?mine=1 — свои) (Родион)
+      tags:
+      - bookings
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: '{\'
+        in: body
+        name: body
+        required: true
+        schema:
+          additionalProperties: true
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: Забронировать слот с проверкой пересечений (Родион)
+      tags:
+      - bookings
+  /api/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: '{\'
+        in: body
+        name: body
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Логин (Никита)
+      tags:
+      - auth
+  /api/me:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: Мой профиль (Никита)
+      tags:
+      - auth
+  /api/me/avatar:
+    post:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: картинка
+        in: formData
+        name: file
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - Bearer: []
+      summary: Загрузка аватара, работа с файлами (Никита)
+      tags:
+      - auth
+  /api/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: '{\'
+        in: body
+        name: body
+        required: true
+        schema:
+          additionalProperties:
+            type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "409":
+          description: Conflict
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Регистрация (Никита)
+      tags:
+      - auth
+  /api/resources:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/resources.Resource'
+            type: array
+      summary: Список ресурсов (Родион)
+      tags:
+      - resources
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: '{\'
+        in: body
+        name: body
+        required: true
+        schema:
+          additionalProperties: true
+          type: object
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/resources.Resource'
+      security:
+      - Bearer: []
+      summary: Создать ресурс (Родион)
+      tags:
+      - resources
+securityDefinitions:
+  Bearer:
+    description: JWT вида "Bearer <token>". Токен выдаёт POST /api/register и POST
+      /api/login.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
